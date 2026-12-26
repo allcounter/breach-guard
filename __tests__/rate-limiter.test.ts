@@ -4,7 +4,9 @@ import { checkRateLimit, _resetForTesting, type RateLimitResult } from '../lib/r
 
 describe('checkRateLimit', () => {
   beforeEach(() => {
-    _resetForTesting?.()
+    // Only defined when NODE_ENV=test. Without it the counts leak between tests.
+    assert.ok(_resetForTesting, 'Run with `npm test`, which sets NODE_ENV=test')
+    _resetForTesting()
   })
 
   it('allows the first request from an IP', () => {
